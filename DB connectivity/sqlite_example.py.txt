@@ -1,0 +1,27 @@
+import sqlite3
+
+# Connect to a database (or create one if it doesn't exist)
+conn = sqlite3.connect('test.db')
+cursor = conn.cursor()
+
+# Create a table
+cursor.execute('''
+    CREATE TABLE IF NOT EXISTS students (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        grade INTEGER
+    )
+''')
+
+# Insert some data
+cursor.execute("INSERT INTO students (name, grade) VALUES (?, ?)", ("John", 85))
+cursor.execute("INSERT INTO students (name, grade) VALUES (?, ?)", ("Emma", 90))
+
+# Commit and read back data
+conn.commit()
+cursor.execute("SELECT * FROM students")
+for row in cursor.fetchall():
+    print(row)
+
+# Close the connection
+conn.close()

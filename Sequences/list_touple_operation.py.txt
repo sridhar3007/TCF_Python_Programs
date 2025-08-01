@@ -1,0 +1,10 @@
+# List operations
+fruits = ["apple", "banana", "cherry"]
+fruits.append("orange")
+fruits.remove("banana")
+print("List:", fruits)
+
+# Tuple operations
+colors = ("red", "green", "blue")
+print("Tuple:", colors)
+print("First color:", colors[0])
